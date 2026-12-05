@@ -12,6 +12,9 @@ LIBS = -lpspkubridge
 
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = UMD-USB Bridge
+# XMB artwork (docs/make_eboot_art.py)
+PSP_EBOOT_ICON = ICON0.PNG
+PSP_EBOOT_PIC1 = PIC1.PNG
 
 PSPSDK = $(PSPDEV)/psp/sdk
 include $(PSPSDK)/lib/build.mak

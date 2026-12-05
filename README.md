@@ -32,6 +32,19 @@ flash0, the PSP boots straight into it: no XMB, no buttons and no Memory
 Stick needed. That's the point: a trimmed PSP-2000 board in a small case,
 powered over USB, that is nothing but a UMD drive.
 
+## Why it exists
+
+The plugin is built to run **headless**: a PSP that goes from power to USB
+with no interaction at all. Plug it in, it boots straight into the bridge
+(no XMB, no menus, no Memory Stick), and the disc in its drive appears on
+your computer. No screen and no buttons are needed. The status screen,
+update mode and the other buttons are conveniences for a PSP that still has
+them, not requirements.
+
+The target is a trimmed PSP-2000 board inside a small 3D-printed case, USB
+powered, that behaves like a UMD drive for your computer. A build guide for
+that console mod comes later; the plugin works on a normal PSP today.
+
 <img src="docs/images/screens.png" alt="Three status screens: waiting for a disc, a disc ready on USB, and update mode with flash0 on USB" width="100%">
 
 ## What the computer sees
