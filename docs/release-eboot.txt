@@ -1,10 +1,12 @@
 UMD-USB Bridge @VERSION@ (Memory Stick / EBOOT version)
 =======================================================
 
-Turns your PSP into a USB drive for the UMD in it: the disc appears on your
-computer as a drive holding UMD9660.ISO (the full disc image, ready for an
-emulator such as PPSSPP), plus EXTRAS/ with the game's artwork and a
-metadata.json. Nothing on your PSP is changed.
+Play the UMDs you own in an emulator such as PPSSPP, streamed straight from
+the disc in your PSP. The PSP appears on your computer as a USB drive holding
+UMD9660.ISO; open it in PPSSPP and the game reads from the real disc as it
+plays. This is not a ROM tool: nothing is downloaded or needs copying.
+EXTRAS/ holds the game's artwork and a metadata.json. Nothing on your PSP is
+changed.
 
 Requirements
   - A PSP with custom firmware that provides KUBridge (ARK-4/ARK-5, PRO).
