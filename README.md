@@ -2,7 +2,7 @@
 
 # UMD-USB Bridge
 
-**Turn a PSP into a USB drive for the UMD in it.**
+**Play the UMDs you own in an emulator, streamed straight from the disc in your PSP.**
 
 [![build](https://github.com/slastrina/psp-umd-dumper/actions/workflows/build.yml/badge.svg)](https://github.com/slastrina/psp-umd-dumper/actions/workflows/build.yml)
 [![release](https://img.shields.io/github/v/release/slastrina/psp-umd-dumper?sort=semver)](https://github.com/slastrina/psp-umd-dumper/releases)
@@ -14,10 +14,17 @@ An [IOKIG](https://iokig.com) project.
 
 </div>
 
-Insert a UMD and it shows up on your computer as a drive holding
-`UMD9660.ISO`, the whole disc image, ready to copy or to open straight in an
-emulator such as PPSSPP. Eject it and the drive empties; insert another and
-it comes back. The PSP stays connected the whole time, like a card reader.
+Insert a UMD and your PSP shows up on your computer as a drive holding
+`UMD9660.ISO`. Point [PPSSPP](https://www.ppsspp.org) at it and the game
+plays, reading straight from the disc in the PSP as it goes. Eject the disc
+and the drive empties; insert another game and it comes back. The PSP stays
+connected the whole time, like a card reader.
+
+> [!NOTE]
+> This is not a ROM tool. Nothing is downloaded and nothing needs to be
+> copied: the emulator streams from a real UMD in a real PSP. It's a way to
+> play the discs you already own on a bigger screen, with emulator features
+> such as upscaling and save states.
 
 It runs as a plugin for [ARK](https://github.com/PSP-Arkfive/ARK-5) custom
 firmware, either from the Memory Stick or installed in flash0. Installed in
@@ -44,7 +51,7 @@ DEMO-00001/                 the volume is named after the disc's product code
   `autorun.inf` (which also carries the full title).
 - **Nothing is copied first.** The ISO and the extras are mapped onto their
   sectors and read from the disc on demand, at the UMD's own speed (about
-  1.2–1.4 MB/s).
+  1.2–1.4 MB/s), so loading times feel like the real console.
 - **Read-only, FAT,** so it mounts anywhere with no drivers. Video UMDs work
   too.
 
