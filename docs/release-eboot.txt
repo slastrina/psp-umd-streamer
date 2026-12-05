@@ -28,5 +28,5 @@ Boot straight into it (optional, EXPERIMENTAL)
   Hold SQUARE for 3 seconds to remove it again. See the flash0 zip's
   INSTALL.txt for details and recovery before doing this.
 
-Source and issues: https://github.com/slastrina/psp-umd-dumper
+Source and issues: https://github.com/slastrina/psp-umd-streamer
 More projects:     https://iokig.com

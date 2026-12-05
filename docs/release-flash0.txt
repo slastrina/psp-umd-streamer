@@ -57,5 +57,5 @@ Recovery
   help, boot DC10/Despertar del Cementerio with a Pandora battery and restore
   flash0.
 
-Source and issues: https://github.com/slastrina/psp-umd-dumper
+Source and issues: https://github.com/slastrina/psp-umd-streamer
 More projects:     https://iokig.com

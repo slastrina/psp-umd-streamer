@@ -606,7 +606,7 @@ int vc_build(vc_read_fn rd, void *ctx, uint32_t umd_type)
         int first = 1;
         const char *I = "  ";
         j_raw("{");
-        j_key(&first, I, "schema");      j_str("psp-umd-dumper/metadata");
+        j_key(&first, I, "schema");      j_str("psp-umd-streamer/metadata");
         j_key(&first, I, "version");     j_u32(1);
         j_key(&first, I, "media");       j_str("umd");
         j_key(&first, I, "umd_type");    j_str(umd_type_str(umd_type));

@@ -4,8 +4,8 @@
 
 **Play the UMDs you own in an emulator, streamed straight from the disc in your PSP.**
 
-[![build](https://github.com/slastrina/psp-umd-dumper/actions/workflows/build.yml/badge.svg)](https://github.com/slastrina/psp-umd-dumper/actions/workflows/build.yml)
-[![release](https://img.shields.io/github/v/release/slastrina/psp-umd-dumper?sort=semver)](https://github.com/slastrina/psp-umd-dumper/releases)
+[![build](https://github.com/slastrina/psp-umd-streamer/actions/workflows/build.yml/badge.svg)](https://github.com/slastrina/psp-umd-streamer/actions/workflows/build.yml)
+[![release](https://img.shields.io/github/v/release/slastrina/psp-umd-streamer?sort=semver)](https://github.com/slastrina/psp-umd-streamer/releases)
 [![license: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 <img src="docs/images/hero.png" alt="A handheld showing the bridge's status screen: Demo Disc ready on USB, 1.35 MB/s" width="820">
@@ -57,7 +57,7 @@ DEMO-00001/                 the volume is named after the disc's product code
 
 ## Download
 
-Get the zips from [Releases](https://github.com/slastrina/psp-umd-dumper/releases):
+Get the zips from [Releases](https://github.com/slastrina/psp-umd-streamer/releases):
 
 | Zip | For |
 |---|---|
