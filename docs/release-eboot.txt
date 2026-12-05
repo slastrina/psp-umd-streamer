@@ -1,0 +1,30 @@
+UMD-USB Bridge @VERSION@ (Memory Stick / EBOOT version)
+=======================================================
+
+Turns your PSP into a USB drive for the UMD in it: the disc appears on your
+computer as a drive holding UMD9660.ISO (the full disc image, ready for an
+emulator such as PPSSPP), plus EXTRAS/ with the game's artwork and a
+metadata.json. Nothing on your PSP is changed.
+
+Requirements
+  - A PSP with custom firmware that provides KUBridge (ARK-4/ARK-5, PRO).
+
+Install
+  1. Copy the PSP folder from this zip to the root of your Memory Stick.
+  2. On the PSP: Game > Memory Stick > "UMD-USB Bridge".
+
+Use
+  - Connect USB, insert a UMD: the drive appears on the computer.
+  - Eject the UMD: the drive empties; insert another and it comes back.
+    The PSP stays connected the whole time.
+  - SELECT shows/hides diagnostics. START+SELECT quits.
+
+Boot straight into it (optional, EXPERIMENTAL)
+  The flash0 installer has not been tested yet: use it at your own risk.
+  Hold TRIANGLE for 3 seconds to install it to flash0, then reboot: the PSP
+  will start directly in the bridge, with no XMB and no Memory Stick needed.
+  Hold SQUARE for 3 seconds to remove it again. See the flash0 zip's
+  INSTALL.txt for details and recovery before doing this.
+
+Source and issues: https://github.com/slastrina/psp-umd-dumper
+More projects:     https://iokig.com

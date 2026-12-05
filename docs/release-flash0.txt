@@ -1,0 +1,61 @@
+UMD-USB Bridge @VERSION@ (flash0 / boot-straight-in version)
+============================================================
+
+Installs the bridge as an ARK plugin in flash0. The PSP then boots straight
+into it: no XMB, no Memory Stick needed. Power on, insert a UMD, and it
+appears on the computer as a USB drive.
+
+!! Writing to flash0 changes the PSP's firmware partition. A mistake can stop
+!! it booting. Only do this if you have a way to recover (Pandora battery /
+!! DC10 / Baryon Sweeper) and ideally a backup of flash0.
+
+Requirements
+  - ARK-4/ARK-5 installed with its custom IPL (ARK loads at power-on without
+    running an exploit). PSP-1000 and early PSP-2000 boards (TA-085,
+    TA-088v1/v2) support this.
+
+Install, the easy way (EXPERIMENTAL: untested, use at your own risk)
+  1. Install the EBOOT version (other zip) to the Memory Stick.
+  2. Run "UMD-USB Bridge", hold TRIANGLE for 3 seconds. Wait for
+     "Installed. Reboot to start straight into it."
+  3. Reboot. The bridge starts on its own.
+  It copies kd/umdusb.prx to flash0 and adds one line to flash0:/PLUGINS.TXT,
+  keeping any lines already there.
+
+Install, manually
+  If you already have flash0 on USB (this bridge's update mode, or another
+  tool), copy from this zip:
+      flash0/kd/umdusb.prx   ->  flash0:/kd/umdusb.prx
+      flash0/PLUGINS.TXT     ->  add its line to flash0:/PLUGINS.TXT
+  For a board without a screen, use headless/umdusb.prx instead.
+  macOS: copy with `cp -X`, then run `dot_clean -m` on the drive and delete
+  .fseventsd before ejecting (flash0 has little free space).
+
+Buttons (all optional; it runs with none)
+  L, held about 1 s after power-on    skip the plugin: normal XMB boots
+                                      (don't hold the power switch: holding
+                                      it forces the PSP off)
+  HOME                                update mode: cycles Memory Stick (if
+                                      inserted) -> flash0 -> flash1 ->
+                                      flash2 -> flash3 -> back to the bridge.
+                                      Each appears on the computer
+                                      read-write. Eject it there before
+                                      pressing HOME again; power cycle after
+                                      changing files.
+  SELECT                              show/hide diagnostics
+
+Update
+  HOME to flash0, replace kd/umdusb.prx, eject, power cycle.
+
+Uninstall
+  Hold L at power-on to reach the XMB, run the EBOOT version and hold SQUARE
+  for 3 seconds. Or delete kd/umdusb.prx and its PLUGINS.TXT line via update
+  mode.
+
+Recovery
+  If the PSP won't boot: hold L about 1 s after power-on. If that doesn't
+  help, boot DC10/Despertar del Cementerio with a Pandora battery and restore
+  flash0.
+
+Source and issues: https://github.com/slastrina/psp-umd-dumper
+More projects:     https://iokig.com
