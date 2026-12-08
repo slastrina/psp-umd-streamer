@@ -51,6 +51,10 @@ Only take it apart once all three work. After the trim there's no Memory Stick s
 
 <img src="renders/photo-lcd-side.jpg" alt="The stripped PSP, LCD side up" width="49%"> <img src="renders/photo-flex-out.jpg" alt="The back of the trimmed PSP with the power switch ribbon pulled out of the battery bay" width="49%">
 
+Apart from the UMD drive and the back shell it sits in, this is all the PSP hardware the mod keeps: the trimmed main board, the LCD, and the ribbon with the power switch. Everything else is removed.
+
+<img src="renders/photo-parts-kept.jpg" alt="The parts that are kept: the trimmed TA-088 main board, the LCD panel, and the ribbon with the power switch" width="80%">
+
 1. Take out the battery and Memory Stick, and take the PSP apart.
 2. Trim the board following the [PSP-2000 board trimming](https://bitbuilt.net/forums/threads/psp-2000-board-trimming.7329/) thread on BitBuilt. It covers which parts of the board can go and where it's safe to cut.
 3. Remove the Memory Stick slot.
