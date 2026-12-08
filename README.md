@@ -42,8 +42,14 @@ update mode and the other buttons are conveniences for a PSP that still has
 them, not requirements.
 
 The target is a trimmed PSP-2000 board inside a small 3D-printed case, USB
-powered, that behaves like a UMD drive for your computer. A build guide for
-that console mod comes later; the plugin works on a normal PSP today.
+powered, that behaves like a UMD drive for your computer. The plugin works
+on a normal PSP today.
+
+**Building the drive:** [enclosure/](enclosure/) has the printable case
+(STLs and the Blender script that generates them) and a guide to trimming
+the PSP, wiring the power button and putting it together.
+
+<img src="enclosure/renders/assembled.jpg" alt="The 3D-printed case with the trimmed PSP inside, UMD door up" width="100%">
 
 <img src="docs/images/screens.png" alt="Three status screens: waiting for a disc, a disc ready on USB, and update mode with flash0 on USB" width="100%">
 

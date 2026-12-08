@@ -8,3 +8,6 @@ backups/
 preview/
 test/build/
 build/
+.DS_Store
+enclosure/umd-usb-case.blend
+enclosure/*.blend1
