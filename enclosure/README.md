@@ -73,7 +73,7 @@ Of the PSP's case, only the back chassis is kept, with the UMD drive in it. The 
 
    The cut chassis. The left side and the battery compartment are cut back in line with the board. The ribbon hanging off the left side is the one with the power switch, and it gets rolled into the battery compartment:
 
-   <img src="renders/photo-chassis-cut.jpg" alt="The back chassis cut down: left side and battery compartment cut back in line with the board, with the power switch ribbon hanging off the left" width="100%">
+   <img src="renders/photo-chassis-top.jpg" alt="The cut chassis from straight above: the battery compartment cut back beside the UMD door, the power switch ribbon off to the left" width="49%"> <img src="renders/photo-chassis-cut.jpg" alt="The back chassis cut down: left side and battery compartment cut back in line with the board, with the power switch ribbon hanging off the left" width="49%">
 
 This build ended up at **115.5 × 71.6 × 18.7 mm**: the back chassis with the UMD drive, the board, and the cut-back battery bay beside it.
 
