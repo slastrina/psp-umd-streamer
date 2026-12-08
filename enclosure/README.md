@@ -25,13 +25,13 @@ This is the hardware half of the UMD-USB Bridge: a PSP-2000 cut down to the UMD 
 
 **Tools**
 - Small Phillips screwdriver and spudger, to take the PSP apart
-- Flush cutters, a hobby knife and a file, to trim the shell
+- A Dremel or other rotary tool with a cutting disc, plus flush cutters, a hobby knife and a file, to trim the board and the back chassis
 - A fine-tipped soldering iron and a multimeter
 
 ## The steps
 
 1. Install ARK-5 and the bridge, and test that it serves a UMD over USB.
-2. Take the PSP apart and trim the board.
+2. Take the PSP apart, trim the board, and cut the back chassis down to match. The front faceplate isn't used.
 3. Remove the Memory Stick slot, and keep only the ribbon with the power switch.
 4. Jumper USB power to the barrel jack's 5 V line, so it runs from USB with no battery.
 5. Wire a momentary switch across the PSP's power switch.
@@ -47,11 +47,11 @@ Do this while the PSP is still whole, with its screen, buttons and battery worki
 
 Only take it apart once all three work. After the trim there's no Memory Stick slot, so the bridge has to run from flash0.
 
-## 2. Trim the board
+## 2. Trim the board and the shell
 
 <img src="renders/photo-lcd-side.jpg" alt="The stripped PSP, LCD side up" width="49%"> <img src="renders/photo-flex-out.jpg" alt="The back of the trimmed PSP with the power switch ribbon pulled out of the battery bay" width="49%">
 
-Apart from the UMD drive and the back shell it sits in, this is all the PSP hardware the mod keeps: the trimmed main board, the LCD, and the ribbon with the power switch. Everything else is removed.
+Of the PSP's case, only the back chassis is kept, with the UMD drive in it. The front faceplate is not used. Apart from those, this is all the PSP hardware the mod keeps: the trimmed main board, the LCD, and the ribbon with the power switch. Everything else is removed.
 
 <img src="renders/photo-parts-kept.jpg" alt="The parts that are kept: the trimmed TA-088 main board, the LCD panel, and the ribbon with the power switch" width="80%">
 
@@ -64,9 +64,14 @@ Apart from the UMD drive and the back shell it sits in, this is all the PSP hard
    <img src="renders/photo-board-trim.jpg" alt="A trimmed TA-088 board with three cut lines marked along its edge, next to the mounting ear marked ①" width="60%">
 
 4. Of the ribbon cables, keep only the one that carries the power switch. The others can come off.
-5. Leave the front faceplate and buttons off. The LCD can stay: it's optional for a headless drive, but it shows the bridge's status and the case has a window for it.
+5. Leave off the front faceplate and buttons: only the back chassis goes back on. The LCD can stay: it's optional for a headless drive, but it shows the bridge's status and the case has a window for it.
+6. Narrow the back chassis with a Dremel (or similar rotary tool):
+   - Cut away the left side of the chassis so it lines up with the edge of the trimmed board, where the PCB is now exposed.
+   - Cut back the battery compartment to match.
 
-This build ended up at **115.5 × 71.6 × 18.7 mm**: the UMD drive, the board and the empty battery bay beside it. Stay well clear of the UMD door's own edges when you cut: cuts close to the door look rough and can stop it closing.
+   Cut a little at a time, test-fit the board as you go, and file the edges smooth. Stay well clear of the UMD door's own edges: cuts close to the door look rough and can stop it closing.
+
+This build ended up at **115.5 × 71.6 × 18.7 mm**: the back chassis with the UMD drive, the board, and the cut-back battery bay beside it.
 
 The kept ribbon folds back over the end of the shell and rolls into the empty battery bay. The case leaves a 3.5 mm gap at that end so the fold isn't crushed.
 
