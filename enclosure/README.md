@@ -19,33 +19,47 @@ This is the hardware half of the UMD-USB Bridge: a PSP-2000 cut down to the UMD 
 - 1 × 12 × 12 mm momentary tact switch, normally open, 4 legs, **7.7 mm tall** from the underside of the body to the top of its round 6.7 mm plunger. The plunger is the power button
 - 4 × M2 × 8 countersunk self-tapping screws, for the two caps
 - 4 × 8 mm stick-on silicone bumpers, for the feet
-- Thin wire (30 AWG wire-wrap or similar)
+- Thin wire (30 AWG wire-wrap or similar), for the USB jumper and the button
 
 **Tools**
 - Small Phillips screwdriver and spudger, to take the PSP apart
 - Flush cutters, a hobby knife and a file, to trim the shell
 - A fine-tipped soldering iron and a multimeter
 
+## The steps
+
+1. Install ARK-5 and the bridge, and test that it serves a UMD over USB.
+2. Take the PSP apart and trim the board.
+3. Remove the Memory Stick slot, and keep only the ribbon with the power switch.
+4. Jumper USB power to the barrel jack's 5 V line, so it runs from USB with no battery.
+5. Wire a momentary switch across the PSP's power switch.
+6. Print the case and put it together.
+
 ## 1. Install the software first
 
 Do this while the PSP is still whole, with its screen, buttons and battery working. It's much harder to fix anything afterwards.
 
-1. Install ARK and its custom IPL, then the bridge in flash0. Follow [Download](../README.md#download) in the main README and the `INSTALL.txt` in the flash0 zip, and read the warning there about flash0 first.
+1. Install [ARK-5](https://github.com/PSP-Arkfive/ARK-5) and its custom IPL, then the bridge in flash0. Follow [Download](../README.md#download) in the main README and the `INSTALL.txt` in the flash0 zip, and read the warning there about flash0 first.
 2. Power on with no Memory Stick. The PSP should boot straight into the bridge with no XMB.
 3. Plug it into your computer and insert a UMD. A drive named after the game should appear, holding `UMD9660.ISO`.
 
-Only cut once all three work.
+Only take it apart once all three work. After the trim there's no Memory Stick slot, so the bridge has to run from flash0.
 
-## 2. Strip and trim the PSP
+## 2. Trim the board
 
-<img src="renders/photo-lcd-side.jpg" alt="The stripped PSP, LCD side up, with the faceplate and buttons removed" width="49%"> <img src="renders/photo-flex-out.jpg" alt="The back of the trimmed PSP with the button flex pulled out of the battery bay" width="49%">
+<img src="renders/photo-lcd-side.jpg" alt="The stripped PSP, LCD side up" width="49%"> <img src="renders/photo-flex-out.jpg" alt="The back of the trimmed PSP with the power switch ribbon pulled out of the battery bay" width="49%">
 
 1. Take out the battery and Memory Stick, and take the PSP apart.
-2. Leave off the front faceplate and buttons. The LCD stays on the board: it's optional for a headless drive, but it shows the bridge's status and the case has a window for it.
-3. Trim the back shell's ends back to the UMD drive. This build ended up at **115.5 × 71.6 × 18.7 mm**: the UMD door, the empty battery bay beside it, and not much else. Cut a little at a time and file the edges smooth. Stay well clear of the UMD door's own edges and the memory card end: cuts close to the door look rough and can stop it closing.
-4. The button membranes stay connected on their flex. Fold the flex back over the end of the shell and roll it into the empty battery bay. The case leaves a 3.5 mm gap at that end so the fold isn't crushed.
+2. Trim the board following the [PSP-2000 board trimming](https://bitbuilt.net/forums/threads/psp-2000-board-trimming.7329/) thread on BitBuilt. It covers which parts of the board can go and where it's safe to cut.
+3. Remove the Memory Stick slot.
+4. Of the ribbon cables, keep only the one that carries the power switch. The others can come off.
+5. Leave the front faceplate and buttons off. The LCD can stay: it's optional for a headless drive, but it shows the bridge's status and the case has a window for it.
 
-<img src="renders/photo-flex-rolled.jpg" alt="The flex rolled into the old battery bay" width="60%">
+This build ended up at **115.5 × 71.6 × 18.7 mm**: the UMD drive, the board and the empty battery bay beside it. Stay well clear of the UMD door's own edges when you cut: cuts close to the door look rough and can stop it closing.
+
+The kept ribbon folds back over the end of the shell and rolls into the empty battery bay. The case leaves a 3.5 mm gap at that end so the fold isn't crushed.
+
+<img src="renders/photo-flex-rolled.jpg" alt="The power switch ribbon rolled into the old battery bay" width="60%">
 
 **The board's mounting ear** at the UMD end (marked ① on the board) sticks out past the shell. You don't need to cut it: that end of the case is 6.5 mm longer and has a pocket for it.
 
@@ -55,21 +69,18 @@ Only cut once all three work.
 
 ### Power over USB
 
-The case is designed around a PSP with no battery, running from the mini-USB port on its back.
+With no battery, the PSP won't run from the mini-USB port on its own, but it will run from the barrel jack (the DC-in for the PSP's own charger). So solder a jumper wire from the **5 V pin of the mini-USB port** to the **5 V line of the barrel jack**. USB then powers the PSP the way its charger would.
 
-> [!IMPORTANT]
-> This step isn't written up yet. Without a battery, a PSP-2000 won't power on from USB alone, and how the board is wired to do it is still to be documented here.
+> [!CAUTION]
+> Once the jumper is in, don't plug the PSP's own charger into the barrel jack while it's connected to a computer. The two supplies would be joined, and the charger could push current back into the computer's USB port.
 
 ### Power button
 
-The PSP's own power switch turns the console on by briefly connecting **/KEY_POWER** to **GND**. Wire your tact switch across the same two points:
+The PSP's power switch is on the ribbon you kept. Solder a momentary switch across its power-on contacts, so pressing it does the same as sliding the PSP's switch up to turn it on.
 
-- **On the power switch:** in the TA-085 service manual it's S301 on the SW-510 power board. Solder to the two contacts it bridges when you slide it up.
-- **At the board connector:** CN5201, where pin 10 is /KEY_POWER and pin 9 is GND.
+Behind the scenes, sliding the switch up briefly connects **/KEY_POWER** to **GND**. In the TA-085 service manual that's S301 on the SW-510 power board, which reaches the main board through CN5201 (pin 10 is /KEY_POWER, pin 9 is GND). If you're not sure which contacts are which, use a multimeter: /KEY_POWER reads as connected to GND only while the slide switch is held up. Leave /KEY_HOLD alone.
 
-Leave /KEY_HOLD alone. If you're not sure which contacts are which, use a multimeter: /KEY_POWER reads as connected to GND only while the original switch is held in the power-on position. Again, check against your own board if it isn't a TA-085.
-
-Use one leg on each side of the tact switch: the two legs on the same side are joined inside it.
+The case takes a 12 × 12 mm tact switch as the button. Use one leg on each side of it: the two legs on the same side are joined inside it.
 
 ## Printing
 
@@ -94,7 +105,7 @@ No supports are needed for any part.
 
 3. **The PSP.** Lower it into the tray LCD down, UMD end first, so the mounting ear goes into its pocket and the mini-USB port lines up with the notch in the back wall.
 4. **The flex.** Make sure it comes up through the gap at the battery end and curves over into the bay, without a sharp crease.
-5. **Wires.** Solder the switch wires to the power points from step 3, and tuck them into the bay.
+5. **Wires.** Solder the switch wires across the power switch contacts (step 3), and tuck them into the bay with the ribbon.
 6. **Caps.** Lay the battery cap over the bay, then the UMD cap over the other end, and fit two screws in each. The screws cut their own threads into the end walls, so stop as soon as they're snug, or they'll strip the plastic.
 7. **Test.** Plug in USB and press the button. Insert a disc and check it opens and closes freely: the door hinges along the front and lifts from the back, and the dip in the back wall is there for your fingernail.
 
