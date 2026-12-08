@@ -49,7 +49,7 @@ on a normal PSP today.
 (STLs and the Blender script that generates them) and a guide to trimming
 the PSP, wiring the power button and putting it together.
 
-<img src="enclosure/renders/assembled.jpg" alt="The 3D-printed case with the trimmed PSP inside, UMD door up" width="100%">
+<img src="enclosure/renders/finished-top.jpg" alt="The finished build: a trimmed PSP-2000 in a 3D-printed case, UMD door up" width="100%">
 
 <img src="docs/images/screens.png" alt="Three status screens: waiting for a disc, a disc ready on USB, and update mode with flash0 on USB" width="100%">
 

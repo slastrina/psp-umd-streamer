@@ -2,7 +2,9 @@
 
 This is the hardware half of the UMD-USB Bridge: a PSP-2000 cut down to the UMD drive and board, in a slim 3D-printed desk case. The UMD door faces up, the LCD faces the desk behind a window, USB comes out the back, and a small button on top turns it on. Insert a disc and it shows up on your computer.
 
-<img src="renders/assembled.jpg" alt="The case assembled, with the PSP's back and UMD door showing between the two end caps" width="100%">
+<img src="renders/finished-top.jpg" alt="The finished build: the PSP's UMD door between two printed end caps, the power button on the left cap" width="100%">
+
+<img src="renders/finished-back.jpg" alt="The back of the finished build, with the mini-USB port in its notch" width="49%"> <img src="renders/finished-lcd.jpg" alt="The underside of the finished build, with the LCD behind its window" width="49%">
 
 > [!NOTE]
 > This documents one build. The shell was trimmed by hand, so no two will be quite the same: print the fit test first and adjust the parameters in `case.py` to your unit (see [Changing the design](#changing-the-design)). Everything here is generated from that one script.
