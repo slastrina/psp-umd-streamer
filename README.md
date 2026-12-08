@@ -32,28 +32,85 @@ flash0, the PSP boots straight into it: no XMB, no buttons and no Memory
 Stick needed. That's the point: a trimmed PSP-2000 board in a small case,
 powered over USB, that is nothing but a UMD drive.
 
-## Why it exists
+## Getting started
 
-The plugin is built to run **headless**: a PSP that goes from power to USB
-with no interaction at all. Plug it in, it boots straight into the bridge
-(no XMB, no menus, no Memory Stick), and the disc in its drive appears on
-your computer. No screen and no buttons are needed. The status screen,
-update mode and the other buttons are conveniences for a PSP that still has
-them, not requirements.
+1. [Get the plugin](#1-get-the-plugin): download a release, or build it yourself.
+2. [Set up your PSP with ARK-5](#2-set-up-your-psp-with-ark-5) custom firmware.
+3. [Try it from the Memory Stick](#3-try-it-from-the-memory-stick).
+4. [Install it in flash0](#4-install-it-in-flash0), so the PSP boots straight into it.
+5. [See what it does](#5-what-it-does).
+6. [Build the drive](#6-build-the-drive): trim a PSP-2000 down and put it in a 3D-printed case.
 
-The target is a trimmed PSP-2000 board inside a small 3D-printed case, USB
-powered, that behaves like a UMD drive for your computer. The plugin works
-on a normal PSP today.
+Steps 1 to 3 change nothing permanent on your PSP. Step 4 writes to its firmware partition, and step 6 is a hardware mod.
 
-**Building the drive:** [enclosure/](enclosure/) has the printable case
-(STLs and the Blender script that generates them) and a guide to trimming
-the PSP, wiring the power button and putting it together.
+## 1. Get the plugin
 
-<img src="enclosure/renders/finished-top.jpg" alt="The finished build: a trimmed PSP-2000 in a 3D-printed case, UMD door up" width="100%">
+Download the zips from [Releases](https://github.com/slastrina/psp-umd-streamer/releases):
 
-<img src="docs/images/screens.png" alt="Three status screens: waiting for a disc, a disc ready on USB, and update mode with flash0 on USB" width="100%">
+| Zip | For |
+|---|---|
+| `umdusb-<v>-eboot.zip` | Running it from the Memory Stick under ARK. Nothing on the PSP changes. |
+| `umdusb-<v>-flash0.zip` | Installing it in flash0 so the PSP boots straight into it. Includes a headless build for a PSP with no screen. |
 
-## What the computer sees
+Or build it from source: see [Building](#building) below. `make` produces the same EBOOT and plugin, and `make HEADLESS=1` the build without the status screen.
+
+## 2. Set up your PSP with ARK-5
+
+The bridge is a plugin for [ARK-5](https://github.com/PSP-Arkfive/ARK-5) custom firmware (ARK-4 also works), installed with [FasterARK](https://github.com/PSP-Arkfive/FasterARK). Follow FasterARK's README for the details; in outline:
+
+1. **Update to official firmware 6.60 or 6.61.** Check in Settings > System Settings > System Information, and update if you need to.
+2. **Check your board** with PSPident (a homebrew app that reports the motherboard), if you want it to boot straight into the bridge (step 4) or plan to build the drive (step 6). That needs ARK's custom IPL, which only some boards support: **PSP-1000, and PSP-2000 with a TA-085 or TA-088v1/v2 board**. The plugin itself runs on any PSP with ARK.
+3. **Install ARK:** download FasterARK, extract it onto the Memory Stick, and run **FasterARK** from the XMB.
+4. **Make it permanent:** run **CustomIPL** and install the custom IPL. ARK then loads at power-on with no exploit to run, and no Memory Stick needed.
+
+The custom IPL also gives you a way back if something goes wrong: hold **L while switching on** to boot DC-ARK, ARK's recovery tool, which can reinstall the firmware. Without the custom IPL, recovery needs a Pandora battery or Baryon Sweeper.
+
+## 3. Try it from the Memory Stick
+
+1. Copy the `PSP` folder from `umdusb-<v>-eboot.zip` to the root of the Memory Stick.
+2. On the PSP, go to Game > Memory Stick and run **UMD-USB Bridge**.
+3. Connect USB to your computer and insert a UMD. A drive named after the game appears, holding `UMD9660.ISO`. Point [PPSSPP](https://www.ppsspp.org) at it and play.
+
+START+SELECT quits back to the XMB. Make sure this works before going on to flash0.
+
+## 4. Install it in flash0
+
+Installed in flash0, the PSP boots straight into the bridge at power-on: no XMB, no menus and no Memory Stick. This is what makes a headless drive possible.
+
+> [!WARNING]
+> Writing to flash0 changes the PSP's firmware partition, and a mistake can stop it booting. Only do it with the custom IPL installed (step 2) or another recovery option, and with a backup of flash0.
+
+**First, back up flash0.** Run the bridge from the Memory Stick and press **HOME** until flash0 appears on your computer (update mode). Copy everything on it to a folder on your computer, then eject it.
+
+### Manually (recommended)
+
+This is how the author's drive was set up.
+
+1. Run the bridge from the Memory Stick and press **HOME** until **flash0** appears on your computer, read-write.
+2. From `umdusb-<v>-flash0.zip`, copy `flash0/kd/umdusb.prx` to `kd/umdusb.prx` on the drive. For a PSP with no screen, use `headless/umdusb.prx` instead.
+3. Open `PLUGINS.TXT` in the root of flash0 and add the line from the zip's `flash0/PLUGINS.TXT`. Keep any lines already there.
+4. **macOS:** flash0 has very little free space, and Finder adds hidden files. Copy with `cp -X`, run `dot_clean -m` on the drive, and delete `.fseventsd` before ejecting.
+5. Eject the drive on your computer, then switch the PSP off and on. It boots straight into the bridge.
+
+If you also added the plugin to `ms0:/SEPLUGINS/PLUGINS.TXT` while testing, remove that line, or it loads twice when the Memory Stick is in.
+
+### With the built-in installer (experimental)
+
+> [!CAUTION]
+> The installer has not been tested yet. Use it at your own risk, and only with a flash0 backup and a way to recover.
+
+Run the bridge from the Memory Stick and hold **△ for 3 seconds**. Wait for "Installed. Reboot to start straight into it.", then reboot. It copies the plugin to flash0 and adds its line to `PLUGINS.TXT`, keeping the lines already there. Hold **□ for 3 seconds** to remove it again.
+
+### Updating, removing and recovering
+
+- **Update:** press HOME until flash0 appears, replace `kd/umdusb.prx`, eject, and power cycle.
+- **Skip it for one boot:** hold **L about 1 second after** power-on (not while switching on) to start the normal XMB instead. Don't hold the power switch, which forces the PSP off.
+- **Remove it:** delete `kd/umdusb.prx` and its `PLUGINS.TXT` line in update mode, or hold □ in the EBOOT.
+- **If it won't boot:** first try skipping it with L. If that doesn't help, hold L while switching on to start DC-ARK and restore flash0 from your backup or reinstall ARK.
+
+## 5. What it does
+
+Insert a UMD and the PSP shows up on your computer as a drive:
 
 ```
 DEMO-00001/                 the volume is named after the disc's product code
@@ -74,26 +131,9 @@ DEMO-00001/                 the volume is named after the disc's product code
 - **Read-only, FAT,** so it mounts anywhere with no drivers. Video UMDs work
   too.
 
-## Download
+<img src="docs/images/screens.png" alt="Three status screens: waiting for a disc, a disc ready on USB, and update mode with flash0 on USB" width="100%">
 
-Get the zips from [Releases](https://github.com/slastrina/psp-umd-streamer/releases):
-
-| Zip | For |
-|---|---|
-| `umdusb-<v>-eboot.zip` | Running it from the Memory Stick under ARK. Nothing on the PSP changes. |
-| `umdusb-<v>-flash0.zip` | Installing it in flash0 so the PSP boots straight into it. Read its `INSTALL.txt` first. |
-
-> [!WARNING]
-> Writing to flash0 changes the PSP's firmware partition and can stop it
-> booting. Only do it with a recovery option (Pandora battery, DC10, Baryon
-> Sweeper) and a flash0 backup. The EBOOT's built-in flash0 installer
-> (hold △) is **experimental and untested: use it at your own risk.**
-
-**Requirements:** ARK-4/ARK-5. Booting straight into it from flash0 also
-needs ARK's custom IPL, which only some boards support (PSP-1000 and early
-PSP-2000: TA-085, TA-088v1/v2).
-
-## Using it
+It's built to run **headless**: plug it in, it boots straight into the bridge, and the disc in its drive appears on your computer. The status screen and the buttons are conveniences for a PSP that still has them, not requirements:
 
 | Button | What it does |
 |---|---|
@@ -102,6 +142,20 @@ PSP-2000: TA-085, TA-088v1/v2).
 | **SELECT** | Show or hide diagnostics. |
 | **L**, held about 1 s after power-on | Skip the plugin and boot the normal XMB. Don't hold the power switch: holding it forces the PSP off. |
 | **△ / □** held 3 s (EBOOT only) | Install to / remove from flash0. Experimental. |
+
+## 6. Build the drive
+
+The point of all this is a PSP that is nothing but a UMD drive: a trimmed PSP-2000 board in a slim 3D-printed case, powered over USB, with one button to switch it on.
+
+<img src="enclosure/renders/finished-top.jpg" alt="The finished build: a trimmed PSP-2000 in a 3D-printed case, UMD door up" width="100%">
+
+[**enclosure/**](enclosure/) has the guide and everything to print:
+
+- Trimming the board and cutting the back chassis down
+- The USB power jumper and the power button
+- The case's STLs, how to print them, and how to put it together
+- Clips for mounting it on a PS Vita or PSP Go
+- The Blender script that generates the case, so you can adjust it to your own unit
 
 ## How it works
 

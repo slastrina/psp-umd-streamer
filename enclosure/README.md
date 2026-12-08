@@ -41,7 +41,7 @@ This is the hardware half of the UMD-USB Bridge: a PSP-2000 cut down to the UMD 
 
 Do this while the PSP is still whole, with its screen, buttons and battery working. It's much harder to fix anything afterwards.
 
-1. Install [ARK-5](https://github.com/PSP-Arkfive/ARK-5) and its custom IPL, then the bridge in flash0. Follow [Download](../README.md#download) in the main README and the `INSTALL.txt` in the flash0 zip, and read the warning there about flash0 first.
+1. Follow steps 1 to 4 of the [main README](../README.md#getting-started): put the PSP on official firmware 6.60 or 6.61, install ARK-5 with FasterARK and its custom IPL, try the bridge from the Memory Stick, then install it in flash0. For a PSP that will have no screen, use the headless build.
 2. Power on with no Memory Stick. The PSP should boot straight into the bridge with no XMB.
 3. Plug it into your computer and insert a UMD. A drive named after the game should appear, holding `UMD9660.ISO`.
 
