@@ -54,6 +54,11 @@ Only take it apart once all three work. After the trim there's no Memory Stick s
 1. Take out the battery and Memory Stick, and take the PSP apart.
 2. Trim the board following the [PSP-2000 board trimming](https://bitbuilt.net/forums/threads/psp-2000-board-trimming.7329/) thread on BitBuilt. It covers which parts of the board can go and where it's safe to cut.
 3. Remove the Memory Stick slot.
+
+   This build's trim on a TA-088 board, with the three cuts marked. The edges show pink where they were cut, and the mounting ear (①) stays:
+
+   <img src="renders/photo-board-trim.jpg" alt="A trimmed TA-088 board with three cut lines marked along its edge, next to the mounting ear marked ①" width="60%">
+
 4. Of the ribbon cables, keep only the one that carries the power switch. The others can come off.
 5. Leave the front faceplate and buttons off. The LCD can stay: it's optional for a headless drive, but it shows the bridge's status and the case has a window for it.
 
