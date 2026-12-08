@@ -73,6 +73,13 @@ The kept ribbon folds back over the end of the shell and rolls into the empty ba
 
 With no battery, the PSP won't run from the mini-USB port on its own, but it will run from the barrel jack (the DC-in for the PSP's own charger). So solder a jumper wire from the **5 V pin of the mini-USB port** to the **5 V line of the barrel jack**. USB then powers the PSP the way its charger would.
 
+1. **At the mini-USB port:** solder the wire to pin 1, the outermost pin at one end of the row. That's VBUS, the 5 V supply from the computer.
+2. **At the barrel jack:** run the wire across the board and solder it to the jack's 5 V line, at the pad next to fuse F602 (marked 2.5A) beside the jack.
+
+Keep the wire short and flat against the board so the case still closes, and check with a multimeter that it isn't shorted to ground before you power it on.
+
+<img src="renders/power-usb-pin.jpg" alt="The jumper wire soldered to pin 1 of the mini-USB port" width="49%"> <img src="renders/power-barrel-jack.jpg" alt="The other end of the jumper soldered to the barrel jack's 5 V line, next to fuse F602" width="49%">
+
 > [!CAUTION]
 > Once the jumper is in, don't plug the PSP's own charger into the barrel jack while it's connected to a computer. The two supplies would be joined, and the charger could push current back into the computer's USB port.
 
