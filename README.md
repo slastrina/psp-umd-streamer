@@ -219,7 +219,7 @@ make                        # dist/PSP/GAME/UMDUSB/{EBOOT.PBP,umdusb.prx}
 make HEADLESS=1             # without the status screen
 make test                   # host tests: FAT volume, SCSI layer, PNG decoder
 make preview DISC=<folder>  # render the status screens to PNG
-make package VERSION=v0.6   # the two release zips, in build/
+make package VERSION=v0.7   # the two release zips, in build/
 ```
 
 Most of the logic (`vfat_core`, `msc_scsi`, `png_mini`, the UI) builds and is
