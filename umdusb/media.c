@@ -31,6 +31,15 @@ static int umd_read(void *ctx, uint32_t lba, uint8_t *buf, uint32_t count)
     return vc_read(umd_sectors, ctx, lba, buf, count);
 }
 
+/* A host that never polls (Android: nothing checks a USB disk for new media)
+ * stays on "no medium" forever. If it hasn't asked within a few seconds of the
+ * medium arriving, drop off the bus and reconnect: it then sees a new drive. */
+static void make_host_notice(void)
+{
+    if (!msc_wait_medium_seen(3000))
+        msc_reconnect();
+}
+
 int media_umd_attach(void)
 {
     media_detach();
@@ -56,6 +65,7 @@ int media_umd_attach(void)
     };
     g_kind = M_UMD;
     msc_attach(&be);
+    make_host_notice();
     return 0;
 }
 
@@ -131,6 +141,7 @@ int media_flash_attach(int part)
     g_part = part;
     g_kind = M_FLASH;
     msc_attach(&be);
+    make_host_notice();
     return 0;
 }
 

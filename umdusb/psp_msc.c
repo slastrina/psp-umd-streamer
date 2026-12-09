@@ -404,6 +404,16 @@ int msc_wait_removal_seen(int timeout_ms)
     return !g_connected || g_scsi.absent_reported;
 }
 
+int msc_wait_medium_seen(int timeout_ms)
+{
+    for (int t = 0; t < timeout_ms; t += 50) {
+        if (!g_connected || !g_scsi.unit_attention)
+            return 1;
+        sceKernelDelayThread(50 * 1000);
+    }
+    return !g_connected || !g_scsi.unit_attention;
+}
+
 void msc_reconnect(void)
 {
     sceUsbDeactivate(MSC_PID);

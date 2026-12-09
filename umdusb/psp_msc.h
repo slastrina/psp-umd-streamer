@@ -25,6 +25,9 @@ void     msc_attach(const msc_backend_t *b);     /* NULL = no medium */
 /* After msc_attach(NULL): wait (up to timeout) until the host has been told
  * "no medium". Returns 1 if it has (or no host is connected), 0 on timeout. */
 int      msc_wait_removal_seen(int timeout_ms);
+/* 1 once the host has sent a command since the medium arrived (so it has had
+ * "medium may have changed"), or nothing is connected; 0 on timeout. */
+int      msc_wait_medium_seen(int timeout_ms);
 /* Drop off the bus and come back: forces the host to forget the medium. */
 void     msc_reconnect(void);
 uint64_t msc_bytes_served(void);
