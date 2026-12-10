@@ -32,6 +32,14 @@ flash0, the PSP boots straight into it: no XMB, no buttons and no Memory
 Stick needed. That's the point: a trimmed PSP-2000 board in a small case,
 powered over USB, that is nothing but a UMD drive.
 
+## Video demo
+
+[Watch the full build and demo](https://youtu.be/Vef3ivuBQaE) to see the finished bridge, the USB connection and Slotload launch on a Mac, and the same UMD booting in PPSSPP on an AYN Thor.
+
+- [Mac and Slotload Short](https://www.youtube.com/shorts/ZBE8lJDtKzs)
+- [AYN Thor Short](https://www.youtube.com/shorts/hgyE48JZ0oY)
+- [Trailer](https://www.youtube.com/shorts/7li-lgbTPf0)
+
 ## Getting started
 
 1. [Get the plugin](#1-get-the-plugin): download a release, or build it yourself.
